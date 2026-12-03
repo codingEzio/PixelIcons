@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-98 recursos SVG seleccionados, con catálogo de ID estables y hashes de fuente y
+104 recursos SVG seleccionados, con catálogo de ID estables y hashes de fuente y
 exportación.
 
 ## Uso
@@ -34,7 +34,7 @@ seleccionadas de la colección.
 
 ## Ámbito de fuente
 
-Este candidato local de fuente contiene un árbol reproducible para 98 iconos
+Este candidato local de fuente contiene un árbol reproducible para 104 iconos
 seleccionados. Su historial Git es independiente del repositorio privado
 original. Excluye los originales privados y los dos iconos de marca no
 seleccionados. La revisión de origen, metadatos y contenido visible es limitada

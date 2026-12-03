@@ -7,7 +7,8 @@ export type IconCategory =
   | "categories"
   | "status"
   | "typography"
-  | "brands";
+  | "brands"
+  | "playback";
 export type IconDefinition = {
   readonly name: string;
   readonly category: IconCategory;

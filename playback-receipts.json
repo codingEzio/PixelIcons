@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "purpose": "License scope and provenance for six original playback icons authored in the project.",
+  "visualReview": "performed-2026-12-03",
+  "assets": [
+    {
+      "id": "play",
+      "file": "icons/play.svg",
+      "sha256": "e3e0f7afa72b4dda9b1da9a95c2bfd79f6672c81a4ccd9ed9da04429bc4a9d7f",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#play",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    },
+    {
+      "id": "stop",
+      "file": "icons/stop.svg",
+      "sha256": "35e58a8e162fd4ac130ca6e1038c2d0d28ce7ae58685d57b44bc932eaabb7321",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#stop",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    },
+    {
+      "id": "fastForward",
+      "file": "icons/fastForward.svg",
+      "sha256": "43ca90fd3dcf30ea2bf63ec1910e8d72861a942035d69cfcca930d01e880029e",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#fastForward",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    },
+    {
+      "id": "rewind",
+      "file": "icons/rewind.svg",
+      "sha256": "77afc979df8b22f5a456dffd30eb127e91c4e78bc527039eee1cd74006d6cb8e",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#rewind",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    },
+    {
+      "id": "skipNext",
+      "file": "icons/skipNext.svg",
+      "sha256": "036a7056555adde99a59fc1c2b0a8405d34bb0993567ce2cc34e0e33171e422a",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#skipNext",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    },
+    {
+      "id": "skipPrevious",
+      "file": "icons/skipPrevious.svg",
+      "sha256": "6ed331549cc71ec7725efdaccf1c089524bfa1df775fd183a20659fae7c7411c",
+      "selection": "selected",
+      "license": "CC-BY-4.0-to-extent-of-owned-rights",
+      "visualReview": "performed-2026-12-03",
+      "reason": "Original generic playback dot grid authored for this project without third-party references.",
+      "sourceReference": "grids.json#skipPrevious",
+      "metadataReview": "SVG-elements-and-attributes-reviewed"
+    }
+  ],
+  "sources": [
+    {
+      "path": "grids.json#play",
+      "sha256": "421fe756afc6d407e3b0360389d605bb33975d8f717ab222a20d453f972c24a6"
+    },
+    {
+      "path": "grids.json#stop",
+      "sha256": "b72c0b356aa176375821303c842856adf1537e7acf59abe3243fe089f5d904b1"
+    },
+    {
+      "path": "grids.json#fastForward",
+      "sha256": "ecd3168a4661a39659219916681749713f8a1c9c841db7e6a8a5647c67bcf43e"
+    },
+    {
+      "path": "grids.json#rewind",
+      "sha256": "787eb361eebde15f72ee2a957f64c28d4bfc8deefa374c084d32b7b8b9fd79bf"
+    },
+    {
+      "path": "grids.json#skipNext",
+      "sha256": "ac94cef46d8e5d80d25b82ef6e31cc38beaf70547731b6af38c8f5d951e0d47a"
+    },
+    {
+      "path": "grids.json#skipPrevious",
+      "sha256": "1a1a345bb37c1b1ae9635356d0252da95c97b6f61e56f90bfb75781302c03557"
+    }
+  ],
+  "origins": [
+    {
+      "name": "play",
+      "sourceSha256": "421fe756afc6d407e3b0360389d605bb33975d8f717ab222a20d453f972c24a6",
+      "initialRows": [
+        "000000000",
+        "001000000",
+        "001100000",
+        "001110000",
+        "001111000",
+        "001110000",
+        "001100000",
+        "001000000",
+        "000000000"
+      ],
+      "source": "grids.json#play",
+      "symbol": "play"
+    },
+    {
+      "name": "stop",
+      "sourceSha256": "b72c0b356aa176375821303c842856adf1537e7acf59abe3243fe089f5d904b1",
+      "initialRows": [
+        "000000000",
+        "000000000",
+        "001111100",
+        "001111100",
+        "001111100",
+        "001111100",
+        "001111100",
+        "000000000",
+        "000000000"
+      ],
+      "source": "grids.json#stop",
+      "symbol": "stop"
+    },
+    {
+      "name": "fastForward",
+      "sourceSha256": "ecd3168a4661a39659219916681749713f8a1c9c841db7e6a8a5647c67bcf43e",
+      "initialRows": [
+        "000000000",
+        "000000000",
+        "100010000",
+        "110011000",
+        "111011100",
+        "110011000",
+        "100010000",
+        "000000000",
+        "000000000"
+      ],
+      "source": "grids.json#fastForward",
+      "symbol": "fastForward"
+    },
+    {
+      "name": "rewind",
+      "sourceSha256": "787eb361eebde15f72ee2a957f64c28d4bfc8deefa374c084d32b7b8b9fd79bf",
+      "initialRows": [
+        "000000000",
+        "000000000",
+        "000010001",
+        "000110011",
+        "001110111",
+        "000110011",
+        "000010001",
+        "000000000",
+        "000000000"
+      ],
+      "source": "grids.json#rewind",
+      "symbol": "rewind"
+    },
+    {
+      "name": "skipNext",
+      "sourceSha256": "ac94cef46d8e5d80d25b82ef6e31cc38beaf70547731b6af38c8f5d951e0d47a",
+      "initialRows": [
+        "000000000",
+        "000000000",
+        "010000100",
+        "011000100",
+        "011100100",
+        "011000100",
+        "010000100",
+        "000000000",
+        "000000000"
+      ],
+      "source": "grids.json#skipNext",
+      "symbol": "skipNext"
+    },
+    {
+      "name": "skipPrevious",
+      "sourceSha256": "1a1a345bb37c1b1ae9635356d0252da95c97b6f61e56f90bfb75781302c03557",
+      "initialRows": [
+        "000000000",
+        "000000000",
+        "001000010",
+        "001000110",
+        "001001110",
+        "001000110",
+        "001000010",
+        "000000000",
+        "000000000"
+      ],
+      "source": "grids.json#skipPrevious",
+      "symbol": "skipPrevious"
+    }
+  ]
+}

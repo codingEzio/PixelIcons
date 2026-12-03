@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-98 selected SVG assets. Open catalog.json for semantic IDs and source/export
+104 selected SVG assets. Open catalog.json for semantic IDs and source/export
 hashes. Use icons/<id>.svg directly; grids.json preserves editable dot grids.
 
 ## Use
@@ -40,7 +40,7 @@ artwork scope.
 
 ## Source boundary
 
-This local source candidate contains a reproducible source tree for 98 selected
+This local source candidate contains a reproducible source tree for 104 selected
 icons. Its Git history is independent of the original private repository. It
 excludes private originals and the two unselected brand-related icons. The
 source, metadata and visual review is bounded and does not establish universal
@@ -68,7 +68,8 @@ an explicit hostname for each client with `--allow-host`, for example
 
 Generate the vector contact sheet with `deno task build` or use the preview
 endpoint served by `deno task serve`. The checked-in PNG opens directly. The
-editable definitions live in `grids.json`.
+editable definitions live in `grids.json`. The playback scope and provenance are
+in [playback-receipts.json](playback-receipts.json).
 
 The public server pins the reviewed catalog and PNG hashes and sizes in
 `src/public-asset-pins.ts`; it checks SVGs against the editable source. After

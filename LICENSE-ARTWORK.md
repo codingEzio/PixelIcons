@@ -3,11 +3,13 @@
 The owner selected Creative Commons Attribution 4.0 International
 ([CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en))
 for the selected artwork, to the extent the owner holds rights that can be
-licensed. [LICENSE-SCOPE.json](LICENSE-SCOPE.json) lists exact paths and hashes.
+licensed. [LICENSE-SCOPE.json](LICENSE-SCOPE.json) lists the reviewed scope. For
+source checkouts, `playback-receipts.json` records the six playback additions.
+The artwork bundle includes their records in its consolidated license scope.
 This does not assert copyright in every AI-generated image, ownership of
 third-party elements, or rights in trademarks, logos or trade dress.
 
-This selected source candidate contains **98 selected assets** and excludes the
+This selected source candidate contains **104 selected assets** and excludes the
 source library's two unselected brand-related assets. Its catalog, provenance,
 six-language README and SVG/PNG previews cover only the selected assets. Private
 originals and excluded material are outside this grant.

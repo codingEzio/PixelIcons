@@ -27,6 +27,7 @@ function scriptJson(value: unknown): string {
 const categoryLabels: Record<string, string> = {
   navigation: "導覽",
   actions: "操作",
+  playback: "播放控制",
   categories: "分類",
   status: "狀態",
   typography: "字體",
@@ -243,7 +244,7 @@ export function renderGallery(
         manualTitle: "手動複製 SVG", manualHelp: "瀏覽器無法存取剪貼簿。請選取下方內容，再使用複製快捷鍵或右鍵選單。",
         source: "SVG 原始碼", close: "關閉",
         usageTitle: "使用範例", inlinePreview: "行內 SVG · 繼承文字顏色", imageHelp: "下載 SVG 放入 icons 資料夾，再以圖片使用；圖片不繼承文字顏色。", inlineHelp: "複製 SVG 原始碼並直接貼入 HTML，以 CSS 設定顏色與尺寸。",
-        categories: { navigation: "導覽", actions: "操作", categories: "分類", status: "狀態", typography: "字體", brands: "品牌" }
+        categories: { navigation: "導覽", actions: "操作", playback: "播放控制", categories: "分類", status: "狀態", typography: "字體", brands: "品牌" }
       },
       "zh-CN": {
         externalAiLimited: "外部 AI 图片生成：功能受限。未配置生成服务或工具。本地 SVG 生成与 PNG 导出仍可用。",
@@ -260,7 +261,7 @@ export function renderGallery(
         manualTitle: "手动复制 SVG", manualHelp: "浏览器无法访问剪贴板。请选中下方内容，再使用复制快捷键或右键菜单。",
         source: "SVG 源代码", close: "关闭",
         usageTitle: "使用示例", inlinePreview: "内联 SVG · 继承文字颜色", imageHelp: "下载 SVG 放入 icons 文件夹，再作为图片使用；图片不继承文字颜色。", inlineHelp: "复制 SVG 源代码并直接粘贴到 HTML，用 CSS 设置颜色与尺寸。",
-        categories: { navigation: "导航", actions: "操作", categories: "分类", status: "状态", typography: "字体", brands: "品牌" }
+        categories: { navigation: "导航", actions: "操作", playback: "播放控制", categories: "分类", status: "状态", typography: "字体", brands: "品牌" }
       },
       en: {
         externalAiLimited: "External AI image generation: Limited capability. No provider or tool is configured. Local SVG generation and PNG export remain available.",
@@ -277,7 +278,7 @@ export function renderGallery(
         manualTitle: "Copy SVG manually", manualHelp: "The browser cannot access the clipboard. Select the text below and use the copy shortcut or context menu.",
         source: "SVG source", close: "Close",
         usageTitle: "Usage examples", inlinePreview: "Inline SVG · Inherits text color", imageHelp: "Download an SVG into your icons folder, then use it as an image. Images do not inherit text color.", inlineHelp: "Copy the SVG source into your HTML. Set its color and size with CSS.",
-        categories: { navigation: "Navigation", actions: "Actions", categories: "Categories", status: "Status", typography: "Typography", brands: "Brands" }
+        categories: { navigation: "Navigation", actions: "Actions", playback: "Playback", categories: "Categories", status: "Status", typography: "Typography", brands: "Brands" }
       }
     };
     const isAndroid = /Android/i.test(navigator.userAgent) || navigator.userAgentData?.platform === "Android";

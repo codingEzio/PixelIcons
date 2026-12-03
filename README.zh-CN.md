@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)
 · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md)
 
-98 件入选 SVG 素材。catalog.json 提供稳定语义 ID 与来源／输出哈希。可直接使用
+104 件入选 SVG 素材。catalog.json 提供稳定语义 ID 与来源／输出哈希。可直接使用
 icons/<id>.svg；grids.json 保留可编辑点阵。
 
 ## 使用
@@ -32,7 +32,7 @@ https://creativecommons.org/licenses/by/4.0/ 并说明修改。CC BY 4.0
 
 ## 来源范围
 
-本地源码候选包含 98 件入选图标的可重建源码。其 Git 历史独立于原私人仓库；
+本地源码候选包含 104 件入选图标的可重建源码。其 Git 历史独立于原私人仓库；
 不含私人原稿和两件未选的品牌相关图标。来源、元数据及可见内容审查范围
 有限，不构成全面权利保证。详见 LICENSE-SCOPE.json 与 public-files.json。
 
