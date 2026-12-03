@@ -1,5 +1,6 @@
 const script = new URL("../scripts/private-build.ts", import.meta.url).pathname;
 const catalog = new URL("../catalog.json", import.meta.url).pathname;
+import { icons } from "../src/icons.ts";
 const assert = (value: unknown, message: string) => {
   if (!value) throw Error(message);
 };
@@ -52,7 +53,7 @@ Deno.test("private assembly rejects collisions and keeps outputs under Local", a
     const out = `${dir}/Local/${dirs[0].name}`;
     const built = JSON.parse(await Deno.readTextFile(`${out}/catalog.json`));
     assert(
-      built.count === 99 && built.icons.length === 99,
+      built.count === icons.length + 1 && built.icons.length === built.count,
       "public plus synthetic count",
     );
     assert(

@@ -114,12 +114,16 @@ Deno.test("local candidate boundaries and exact readback", async () => {
 
 Deno.test("selected artwork keeps provenance hashes without private source identity", async () => {
   const { artworkFiles } = await import("../scripts/public-artwork.ts");
-  const original = JSON.parse(await Deno.readTextFile("provenance.json"));
+  const { provenance: original } = await import("../src/public-metadata.ts");
   const files = await artworkFiles();
   const text = new TextDecoder().decode(files.get("provenance.json"));
   const exported = JSON.parse(text);
-  assert(!text.includes(original.sourceProject), "private project excluded");
-  assert(!text.includes(original.sourceRevision), "private revision excluded");
+  const historical = JSON.parse(await Deno.readTextFile("provenance.json"));
+  assert(!text.includes(historical.sourceProject), "private project excluded");
+  assert(
+    !text.includes(historical.sourceRevision),
+    "private revision excluded",
+  );
   for (const source of original.sources) {
     assert(!text.includes(source.path), "private source path excluded");
   }
@@ -142,7 +146,8 @@ Deno.test("selected artwork keeps provenance hashes without private source ident
     );
   }
   assert(
-    exported.attribution === "codingEzio" && exported.icons.length === 98,
+    exported.attribution === "codingEzio" &&
+      exported.icons.length === original.selectedCount,
     "selected attribution and scope",
   );
 });

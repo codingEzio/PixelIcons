@@ -1,3 +1,8 @@
+import {
+  artworkVisualReviews,
+  provenance,
+  scope,
+} from "../src/public-metadata.ts";
 /** Selected artwork export only; full source review remains a separate payload. */
 import { icons } from "../src/icons.ts";
 import { renderIconSvg } from "../src/render.ts";
@@ -24,8 +29,6 @@ const read = async (path: string) => {
   return await Deno.readFile(path);
 };
 export async function artworkFiles(): Promise<Map<string, Uint8Array>> {
-  const scope = JSON.parse(await Deno.readTextFile("LICENSE-SCOPE.json"));
-  const provenance = JSON.parse(await Deno.readTextFile("provenance.json"));
   const selected = scope.artwork.assets.filter((a: { selection: string }) =>
     a.selection === "selected"
   );
@@ -55,7 +58,7 @@ export async function artworkFiles(): Promise<Map<string, Uint8Array>> {
     const bytes = await read(asset.file);
     if (
       await hash(bytes) !== asset.sha256 ||
-      asset.visualReview !== scope.artwork.visualReview ||
+      !artworkVisualReviews.has(asset.visualReview) ||
       !asset.metadataReview ||
       asset.license !== "CC-BY-4.0-to-extent-of-owned-rights"
     ) throw Error(`Unreviewed or changed artwork: ${asset.id}`);

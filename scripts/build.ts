@@ -1,3 +1,4 @@
+import { provenance, scope } from "../src/public-metadata.ts";
 import { icons } from "../src/icons.ts";
 import { renderIconSvg } from "../src/render.ts";
 import { renderOverview } from "../src/overview.ts";
@@ -21,8 +22,6 @@ for await (const entry of Deno.readDir("icons")) {
     );
   }
 }
-const provenance = JSON.parse(await Deno.readTextFile("provenance.json"));
-const scope = JSON.parse(await Deno.readTextFile("LICENSE-SCOPE.json"));
 const catalog = [];
 
 for (const icon of icons) {
@@ -37,6 +36,7 @@ for (const icon of icons) {
   ) {
     throw Error(`Stale license scope: ${icon.name}`);
   }
+  const source = provenance.icons.find((entry) => entry.name === icon.name);
   catalog.push({
     name: icon.name,
     category: icon.category,
@@ -46,25 +46,26 @@ for (const icon of icons) {
     sha256: await digest(svg),
     ...(icon.aliasOf ? { aliasOf: icon.aliasOf } : {}),
     distribution,
-    initialSource: provenance.icons.find((entry: { name: string }) =>
-      entry.name === icon.name
-    )?.symbol ?? null,
+    initialSource: source && "symbol" in source ? source.symbol : null,
   });
 }
+const catalogHeader = JSON.stringify(
+  {
+    schemaVersion: 1,
+    count: icons.length,
+    license:
+      "Scoped CC-BY-4.0 for selected assets; excluded assets are not granted",
+    licenseScope: "LICENSE-SCOPE.json",
+  },
+  null,
+  2,
+);
+// One complete JSON record per line keeps generated output browsable by icon.
+const catalogEntries = catalog.map((entry) => "    " + JSON.stringify(entry));
 await Deno.writeTextFile(
   "catalog.json",
-  JSON.stringify(
-    {
-      schemaVersion: 1,
-      count: icons.length,
-      license:
-        "Scoped CC-BY-4.0 for selected assets; excluded assets are not granted",
-      licenseScope: "LICENSE-SCOPE.json",
-      icons: catalog,
-    },
-    null,
-    2,
-  ) + "\n",
+  catalogHeader.slice(0, -2) + ',\n  "icons": [\n' +
+    catalogEntries.join(",\n") + "\n  ]\n}\n",
 );
 await Deno.mkdir("previews", { recursive: true });
 await Deno.writeTextFile("previews/overview.svg", renderOverview());

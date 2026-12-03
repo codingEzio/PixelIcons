@@ -1,3 +1,4 @@
+import { renderOverview } from "../src/overview.ts";
 /** Optional portable PNG export through librsvg; no browser or network. */
 const outputFlag = Deno.args.indexOf("--output");
 const output = outputFlag < 0 ? "previews" : Deno.args[outputFlag + 1];
@@ -7,18 +8,23 @@ if (
 ) {
   throw Error("Usage: deno task preview:png [--output directory]");
 }
-const svg = await Deno.readFile("previews/overview.svg");
-const text = new TextDecoder().decode(svg);
+const text = renderOverview();
+const svg = new TextEncoder().encode(text);
 const width = Number(text.match(/width="(\d+)"/)?.[1]);
 const height = Number(text.match(/height="(\d+)"/)?.[1]);
 if (!width || !height) throw Error("Missing static preview dimensions");
 let result: Deno.CommandOutput;
 try {
-  result = await new Deno.Command("rsvg-convert", {
-    args: ["--format=png", "previews/overview.svg"],
+  const child = new Deno.Command("rsvg-convert", {
+    args: ["--format=png"],
+    stdin: "piped",
     stdout: "piped",
     stderr: "piped",
-  }).output();
+  }).spawn();
+  const writer = child.stdin.getWriter();
+  await writer.write(svg);
+  await writer.close();
+  result = await child.output();
 } catch (error) {
   if (!(error instanceof Deno.errors.NotFound)) throw error;
   throw Error(
@@ -44,7 +50,7 @@ const hash = async (bytes: Uint8Array) =>
 await Deno.mkdir(output, { recursive: true });
 // Validate rendering before replacing outputs; publish receipt after assets.
 await Deno.writeFile(`${output}/overview.png`, png);
-if (output !== "previews") await Deno.writeFile(`${output}/overview.svg`, svg);
+await Deno.writeFile(`${output}/overview.svg`, svg);
 await Deno.writeTextFile(
   `${output}/receipt.json`,
   JSON.stringify(

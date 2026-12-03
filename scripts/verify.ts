@@ -1,10 +1,9 @@
+import { provenance, scope } from "../src/public-metadata.ts";
 import { icons } from "../src/icons.ts";
 import { renderIconSvg, validateIcon } from "../src/render.ts";
 import { renderOverview } from "../src/overview.ts";
 
 const catalog = JSON.parse(await Deno.readTextFile("catalog.json"));
-const provenance = JSON.parse(await Deno.readTextFile("provenance.json"));
-const scope = JSON.parse(await Deno.readTextFile("LICENSE-SCOPE.json"));
 if (catalog.licenseScope !== "LICENSE-SCOPE.json") {
   throw Error("Missing current license scope");
 }
@@ -52,8 +51,13 @@ for (const icon of icons) {
     ) throw new Error(`Broken alias: ${icon.name}`);
   }
 }
-if (await Deno.readTextFile("previews/overview.svg") !== renderOverview()) {
-  throw new Error("Stale overview export");
+const overview = renderOverview();
+try {
+  if (await Deno.readTextFile("previews/overview.svg") !== overview) {
+    throw new Error("Stale overview export");
+  }
+} catch (error) {
+  if (!(error instanceof Deno.errors.NotFound)) throw error;
 }
 if (provenance.initialCount !== provenance.icons.length) {
   throw new Error("Invalid initial import inventory");
@@ -71,7 +75,9 @@ for (
     previewReceipt.svgSha256,
   ], ["previews/overview.png", previewReceipt.pngSha256]]
 ) {
-  const bytes = await Deno.readFile(path);
+  const bytes = path.endsWith(".svg")
+    ? new TextEncoder().encode(overview)
+    : await Deno.readFile(path);
   const hash = Array.from(
     new Uint8Array(
       await crypto.subtle.digest("SHA-256", new Uint8Array(bytes).buffer),

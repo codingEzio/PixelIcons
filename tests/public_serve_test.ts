@@ -49,7 +49,7 @@ Deno.test({
           `${tmp}/icons/${entry.name}`,
         );
       }
-      for (const name of ["overview.svg", "overview.png", "receipt.json"]) {
+      for (const name of ["overview.png", "receipt.json"]) {
         await Deno.copyFile(
           new URL(`previews/${name}`, root),
           `${tmp}/previews/${name}`,
@@ -84,6 +84,27 @@ Deno.test({
         await new Promise((resolve) => setTimeout(resolve, 20));
       }
       assert(ready, "server did not start");
+      const overview = await request(
+        p,
+        "/previews/overview.svg",
+        `127.0.0.1:${p}`,
+      );
+      const receipt = JSON.parse(
+        await Deno.readTextFile(`${tmp}/previews/receipt.json`),
+      );
+      const svgHash = Array.from(
+        new Uint8Array(
+          await crypto.subtle.digest(
+            "SHA-256",
+            new Uint8Array(overview.body).buffer,
+          ),
+        ),
+        (byte) => byte.toString(16).padStart(2, "0"),
+      ).join("");
+      assert(
+        overview.status === 200 && svgHash === receipt.svgSha256,
+        "serve the reviewed preview with no generated SVG file on disk",
+      );
       const original = await Deno.readFile(`${tmp}/icons/home.svg`);
       await Deno.writeTextFile(`${tmp}/secret.txt`, "synthetic private value");
       await Deno.remove(`${tmp}/icons/home.svg`);
@@ -122,12 +143,12 @@ Deno.test({
       const modified = pngOriginal.slice();
       modified[modified.length - 1] ^= 1;
       await Deno.writeFile(pngPath, modified);
-      const receipt = JSON.parse(receiptOriginal);
-      receipt.pngSha256 = Array.from(
+      const changedReceipt = JSON.parse(receiptOriginal);
+      changedReceipt.pngSha256 = Array.from(
         new Uint8Array(await crypto.subtle.digest("SHA-256", modified.buffer)),
         (n) => n.toString(16).padStart(2, "0"),
       ).join("");
-      await Deno.writeTextFile(receiptPath, JSON.stringify(receipt));
+      await Deno.writeTextFile(receiptPath, JSON.stringify(changedReceipt));
       assert(
         !(await spawn().status).success,
         "matching attacker-controlled PNG and receipt must fail",

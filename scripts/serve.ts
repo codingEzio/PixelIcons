@@ -132,14 +132,7 @@ if (
   catalog.count !== icons.length || !Array.isArray(catalog.icons) ||
   catalog.icons.length !== icons.length
 ) throw Error("Invalid public catalog");
-const expectedOverview = renderOverview();
-const overviewSvg = await snapshot(
-  "previews/overview.svg",
-  new TextEncoder().encode(expectedOverview).length,
-);
-if (decoder.decode(overviewSvg) !== expectedOverview) {
-  throw Error("Stale public SVG preview");
-}
+const overviewSvg = new TextEncoder().encode(renderOverview());
 const png = await snapshot("previews/overview.png", publicAssetPins.png.bytes);
 if (await hash(png) !== publicAssetPins.png.sha256) {
   throw Error("Public PNG does not match the reviewed pin");
