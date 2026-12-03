@@ -15,6 +15,9 @@ icons/<id>.svg；grids.json 保留可編輯點陣。
 currentColor；內嵌才能繼承 CSS 顏色，img
 不繼承周圍文字顏色。保留可編輯點陣與原畫布尺寸。
 
+執行 `deno task preview` 後開啟 `Local/gallery.html`。**CSS**
+按鈕依目前尺寸匯出遮罩並繼承 `currentColor`。隨產物保留素材署名。
+
 ![入選素材](previews/overview.png)
 
 ## 授權與署名

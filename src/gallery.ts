@@ -55,6 +55,7 @@ export function renderGallery(
       <div class="card-actions">
         <button class="copy" type="button" data-action="copy" aria-label="複製 ${name} 的 SVG">複製 SVG</button>
         <button class="download" type="button" data-action="download" aria-label="下載 ${name} 的 SVG">下載 SVG</button>
+        <button type="button" data-action="mask" aria-label="下載 ${name} 的 CSS 遮罩">CSS</button>
       </div>
     </article>`;
   }).join("\n");
@@ -129,7 +130,7 @@ export function renderGallery(
     .icon-info { padding: 11px 12px 9px; }
     h2 { margin: 0; font: 500 12px/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; overflow-wrap: anywhere; }
     .icon-category { margin: 2px 0 0; font-size: 11px; color: var(--muted); }
-    .card-actions { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+    .card-actions { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); }
     .card-actions button { min-height: 37px; padding: 7px 4px; font-size: 11px; border: 0; border-radius: 0; background: transparent; }
     .card-actions button + button { border-left: 1px solid var(--border); }
     .card-actions button:hover { background: var(--soft); }
@@ -233,6 +234,7 @@ export function renderGallery(
         controls: "圖庫設定", icons: "圖示", search: "搜尋", placeholder: "搜尋圖示名稱…", category: "分類", all: "全部分類",
         size: "圖示尺寸", theme: "外觀", language: "語言", system: "系統", light: "淺色", dark: "深色",
         copy: "複製 SVG", download: "下載 SVG", copyLabel: "複製 {name} 的 SVG", downloadLabel: "下載 {name} 的 SVG",
+        mask: "CSS", maskLabel: "下載 {name} 的 CSS 遮罩", maskSaved: "已開始下載 {name}.css",
         copied: "已複製 {name} 的 SVG", downloaded: "已開始下載 {name}.svg", manualNotice: "請手動複製 {name} 的 SVG",
         count: "顯示 {count} / {total} 個圖示", empty: "沒有符合的圖示。請換個名稱或分類。",
         offline: "此檔案包含全部圖示，無須連線或啟動伺服器。",
@@ -249,6 +251,7 @@ export function renderGallery(
         controls: "图库设置", icons: "图标", search: "搜索", placeholder: "搜索图标名称…", category: "分类", all: "全部分类",
         size: "图标尺寸", theme: "外观", language: "语言", system: "系统", light: "浅色", dark: "深色",
         copy: "复制 SVG", download: "下载 SVG", copyLabel: "复制 {name} 的 SVG", downloadLabel: "下载 {name} 的 SVG",
+        mask: "CSS", maskLabel: "下载 {name} 的 CSS 遮罩", maskSaved: "已开始下载 {name}.css",
         copied: "已复制 {name} 的 SVG", downloaded: "已开始下载 {name}.svg", manualNotice: "请手动复制 {name} 的 SVG",
         count: "显示 {count} / {total} 个图标", empty: "没有匹配的图标。请换个名称或分类。",
         offline: "此文件包含全部图标，无须联网或启动服务器。",
@@ -265,6 +268,7 @@ export function renderGallery(
         controls: "Gallery controls", icons: "Icons", search: "Search", placeholder: "Search icon names…", category: "Category", all: "All categories",
         size: "Icon size", theme: "Theme", language: "Language", system: "System", light: "Light", dark: "Dark",
         copy: "Copy SVG", download: "Download SVG", copyLabel: "Copy SVG for {name}", downloadLabel: "Download SVG for {name}",
+        mask: "CSS", maskLabel: "Download CSS mask for {name}", maskSaved: "Download started: {name}.css",
         copied: "Copied SVG for {name}", downloaded: "Download started: {name}.svg", manualNotice: "Copy SVG for {name} manually",
         count: "Showing {count} of {total} icons", empty: "No matching icons. Try another name or category.",
         offline: "This file includes all icons. No connection or server is needed.",
@@ -340,7 +344,7 @@ export function renderGallery(
       cards.forEach((card) => {
         const icon = icons[Number(card.dataset.index)];
         card.querySelector(".icon-category").textContent = categoryText(icon.category);
-        ["copy", "download"].forEach((action) => {
+        ["copy", "download", "mask"].forEach((action) => {
           const button = card.querySelector('[data-action="' + action + '"]');
           button.textContent = text(action);
           button.setAttribute("aria-label", text(action + "Label", { name: icon.name }));
@@ -375,16 +379,31 @@ export function renderGallery(
       }
     }
 
-    function downloadSvg(icon) {
-      const url = URL.createObjectURL(new Blob([icon.svg], { type: "image/svg+xml;charset=utf-8" }));
+    function downloadFile(name, contents, type) {
+      const url = URL.createObjectURL(new Blob([contents], { type }));
       const link = document.createElement("a");
       link.href = url;
-      link.download = icon.name + ".svg";
+      link.download = name;
       document.body.append(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showNotice("downloaded", icon.name);
+    }
+
+    function downloadMask(icon) {
+      const image = 'url("data:image/svg+xml,' + encodeURIComponent(icon.svg) + '")';
+      const css = [
+        "/* PixelIcons · Use the source artwork's rights and attribution terms. */",
+        ".pixel-icon-" + icon.name + " {",
+        "  display: inline-block;",
+        "  width: " + size.value + "px;",
+        "  height: " + size.value + "px;",
+        "  background-color: currentColor;",
+        "  mask: " + image + " center / contain no-repeat;",
+        "}", "",
+      ].join("\\n");
+      downloadFile(icon.name + ".css", css, "text/css;charset=utf-8");
+      showNotice("maskSaved", icon.name);
     }
 
     search.addEventListener("input", filterIcons);
@@ -397,7 +416,11 @@ export function renderGallery(
       const card = button.closest(".icon-card");
       const icon = icons[Number(card.dataset.index)];
       if (button.dataset.action === "copy") copySvg(icon);
-      if (button.dataset.action === "download") downloadSvg(icon);
+      if (button.dataset.action === "download") {
+        downloadFile(icon.name + ".svg", icon.svg, "image/svg+xml;charset=utf-8");
+        showNotice("downloaded", icon.name);
+      }
+      if (button.dataset.action === "mask") downloadMask(icon);
     });
     document.querySelector("#close-dialog").addEventListener("click", () => copyDialog.close());
 

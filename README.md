@@ -18,6 +18,10 @@ SVGs use currentColor. Inline an SVG to inherit CSS color; an img element does
 not inherit the surrounding text color. The editable grids and original canvas
 dimensions are preserved.
 
+Run `deno task preview` and open `Local/gallery.html`. Each **CSS** button
+exports a mask using the selected preview size and inheriting `currentColor`.
+Keep the source artwork’s credits with the export.
+
 ![Selected artwork](previews/overview.png)
 
 ## License and attribution
